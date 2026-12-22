@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#092c26">
+  <meta name="description" content="Классический маджонг-пасьянс. Собирайте пары, открывайте расклады и поднимайтесь в ранге.">
+  <title>Маджонг: Классика</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='2' width='24' height='28' rx='5' fill='%23156450'/%3E%3Crect x='4' y='2' width='24' height='24' rx='5' fill='%23f7e8c3'/%3E%3Ccircle cx='16' cy='14' r='6' fill='none' stroke='%23a72839' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./js/game.js"></script>
+</head>
+<body data-theme="0" data-tile="0">
+  <div class="app">
+    <header class="topbar">
+      <button id="home" class="icon-button" type="button" aria-label="Главное меню" hidden></button>
+      <div class="brand"><span id="brand-icon"></span><span>МАДЖОНГ <b>КЛАССИКА</b></span></div>
+      <div id="game-level" class="game-level" hidden></div>
+      <div class="header-tools">
+        <span class="wallet" id="wallet"></span>
+        <button id="highlight" class="icon-button" type="button" aria-label="Подсветка доступных костяшек" hidden></button>
+        <button id="sound" class="icon-button" type="button" aria-label="Звук"></button>
+        <button id="game-rules" class="icon-button" type="button" data-panel="rules" aria-label="Правила" hidden></button>
+      </div>
+    </header>
+    <main class="menu" id="menu">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> КЛАССИЧЕСКИЙ ПАСЬЯНС</div>
+          <h1>Маджонг<span>Классика</span></h1>
+          <p class="intro">Находите пары и открывайте новые расклады.</p>
+          <div id="rank" class="rank"></div>
+          <button id="play" class="gold-button play" type="button">Играть</button>
+          <p id="next-layout" class="next-layout"></p>
+        </div>
+        <div id="hero-art" class="hero-art" aria-hidden="true"></div>
+      </section>
+      <nav class="menu-links" aria-label="Разделы игры" id="menu-links"></nav>
+    </main>
+    <main class="game" id="game" hidden>
+      <div class="stats" id="stats"></div>
+      <div class="table" id="table" aria-label="Игровое поле">
+        <div class="board" id="board"></div>
+        <div class="combo" id="combo" hidden></div>
+        <div id="tutorial" class="tutorial" hidden>Нажмите на две одинаковые свободные костяшки</div>
+      </div>
+      <footer class="action-bar" id="action-bar"></footer>
+    </main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" class="icon-button" id="close" aria-label="Закрыть"></button></div>
+    <div id="dialog-body" class="dialog-body"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
